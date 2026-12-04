@@ -6,7 +6,7 @@ Este guia reúne o que vale para qualquer mudança neste repositório, feita por
 
 - **Spec primeiro:** implemente só tickets de uma spec ou de um agent brief aprovado.
 - **Decisões de marca:** cada recurso vem de uma decisão registrada no `bubbacore/dan` e muda só por outra. Um valor de token, um desenho da logo ou um export novo precisam da aprovação do dono antes do commit.
-- **Commits:** siga o [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0/), com a mensagem em inglês e no imperativo. Mantenha o assunto abaixo de 72 caracteres, faça uma mudança lógica por commit e cite o ticket no rodapé, como `Refs JAM-80`.
+- **Commits:** siga o [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0/), com a mensagem em inglês e no imperativo. Mantenha o assunto abaixo de 72 caracteres, faça uma mudança lógica por commit e cite o ticket no rodapé, como `Refs BUB-80`.
 - **Tipo do commit:** classifique pelo efeito no consumidor, conforme a [ADR 0015](https://github.com/bubbacore/dan/blob/main/docs/adr/0015-versao-dos-entregaveis-de-design.md). Uma mudança aprovada num valor visível é `feat`, e não `fix`. Marque com `!` ou `BREAKING CHANGE` o commit que remove ou renomeia um token semântico, uma saída ou o caminho de um asset.
 - **Escopos dos commits:**
   - `tokens` para `tokens/` e as saídas `tokens.css` e `tokens.json`;
