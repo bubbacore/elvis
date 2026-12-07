@@ -21,4 +21,4 @@ Os tokens, em `tokens.css` e `tokens.json`, e as diretrizes, em `usage-rules.md`
 
 ## Consumidores
 
-Os canais do Bubba adotam o pacote conforme o `CONSUMERS.md` do repositório [bubbacore/elvis](https://github.com/bubbacore/elvis). Um pedido de uso fora dos casos acima vai como issue nesse repositório.
+Os canais do Bubba adotam o pacote conforme o `CONSUMERS.md` do repositório [bubba-hq/elvis](https://github.com/bubba-hq/elvis). Um pedido de uso fora dos casos acima vai como issue nesse repositório.
