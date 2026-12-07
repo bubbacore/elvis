@@ -21,7 +21,7 @@ export type ReferenceInput = {
 export const ASSETS = "elvis";
 
 const PACKAGE = "@bubbacore/elvis";
-const REPOSITORY = "https://github.com/bubbacore/elvis";
+const REPOSITORY = "https://github.com/bubba-hq/elvis";
 const ROOT_FONT_SIZE_PX = 16;
 
 // Section titles for the first segment of a token path. A new group appears under its own name.

@@ -1,4 +1,4 @@
-# bubbacore/elvis
+# bubba-hq/elvis
 
 O núcleo de marca e design system do Bubba: a logo, as cores, as fontes, a voz e os valores-base que o site e os demais canais consomem.
 
@@ -25,7 +25,7 @@ O site continua no v0.4.0 até a adoção planejada na fatia 1 do redesenho, na 
 
 ## Como usar
 
-A [referência visual](https://bubbacore.github.io/elvis/) mostra o último release: cada token com a amostra, o valor e a variável CSS pronta para copiar, os pares de contraste, a logo com os arquivos para baixar, os momentos do personagem e exemplos interativos de uso.
+A [referência visual](https://bubba-hq.github.io/elvis/) mostra o último release: cada token com a amostra, o valor e a variável CSS pronta para copiar, os pares de contraste, a logo com os arquivos para baixar, os momentos do personagem e exemplos interativos de uso.
 
 O pacote [`@bubbacore/elvis`](https://www.npmjs.com/package/@bubbacore/elvis) está no npm. Instale uma versão exata:
 
@@ -53,8 +53,8 @@ Os demais caminhos não fazem parte do contrato. Quem consome o pacote e como at
 ## Onde se encaixa
 
 ```
-decisões de marca e de produto (bubbacore/dan)
-  → recursos e valores-base aprovados (bubbacore/elvis)
+decisões de marca e de produto (bubba-hq/dan)
+  → recursos e valores-base aprovados (bubba-hq/elvis)
   → site, materiais e canais do Bubba
 ```
 

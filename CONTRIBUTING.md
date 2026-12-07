@@ -5,16 +5,16 @@ Este guia reúne o que vale para qualquer mudança neste repositório, feita por
 ## Antes de começar
 
 - **Spec primeiro:** implemente só tickets de uma spec ou de um agent brief aprovado.
-- **Decisões de marca:** cada recurso vem de uma decisão registrada no `bubbacore/dan` e muda só por outra. Um valor de token, um desenho da logo ou um export novo precisam da aprovação do dono antes do commit.
+- **Decisões de marca:** cada recurso vem de uma decisão registrada no `bubba-hq/dan` e muda só por outra. Um valor de token, um desenho da logo ou um export novo precisam da aprovação do dono antes do commit.
 - **Commits:** siga o [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0/), com a mensagem em inglês e no imperativo. Mantenha o assunto abaixo de 72 caracteres, faça uma mudança lógica por commit e cite o ticket no rodapé, como `Refs BUB-80`.
-- **Tipo do commit:** classifique pelo efeito no consumidor, conforme a [ADR 0015](https://github.com/bubbacore/dan/blob/main/docs/adr/0015-versao-dos-entregaveis-de-design.md). Uma mudança aprovada num valor visível é `feat`, e não `fix`. Marque com `!` ou `BREAKING CHANGE` o commit que remove ou renomeia um token semântico, uma saída ou o caminho de um asset.
+- **Tipo do commit:** classifique pelo efeito no consumidor, conforme a [ADR 0015](https://github.com/bubba-hq/dan/blob/main/docs/adr/0015-versao-dos-entregaveis-de-design.md). Uma mudança aprovada num valor visível é `feat`, e não `fix`. Marque com `!` ou `BREAKING CHANGE` o commit que remove ou renomeia um token semântico, uma saída ou o caminho de um asset.
 - **Escopos dos commits:**
   - `tokens` para `tokens/` e as saídas `tokens.css` e `tokens.json`;
   - `logo` para `logo/` e `exports/`;
   - `fonts` para `fonts/` e a saída `fonts.css`;
   - `guidelines` para as diretrizes distribuídas, `usage-rules.md` e `voice.md`;
   - sem escopo para o repositório inteiro, como a CI, os scripts e as ferramentas.
-- **Idioma:** o código, os comentários, os commits e o título e a descrição dos PRs ficam em inglês, e o que o dono, o público e os consumidores leem fica em português, como as descrições dos tokens, as diretrizes e o relato do trabalho no comentário do ticket no Linear, conforme a [ADR 0012](https://github.com/bubbacore/dan/blob/main/docs/adr/0012-codigo-e-prs-em-ingles-e-textos-em-portugues.md) do `bubbacore/dan`. Os nomes dos tokens, dos arquivos e das pastas ficam em inglês, porque fazem parte do contrato público, conforme a [ADR 0014](https://github.com/bubbacore/dan/blob/main/docs/adr/0014-elvis-como-nucleo-de-design-publico-no-npm.md).
+- **Idioma:** o código, os comentários, os commits e o título e a descrição dos PRs ficam em inglês, e o que o dono, o público e os consumidores leem fica em português, como as descrições dos tokens, as diretrizes e o relato do trabalho no comentário do ticket no Linear, conforme a [ADR 0012](https://github.com/bubba-hq/dan/blob/main/docs/adr/0012-codigo-e-prs-em-ingles-e-textos-em-portugues.md) do `bubba-hq/dan`. Os nomes dos tokens, dos arquivos e das pastas ficam em inglês, porque fazem parte do contrato público, conforme a [ADR 0014](https://github.com/bubba-hq/dan/blob/main/docs/adr/0014-elvis-como-nucleo-de-design-publico-no-npm.md).
 
 ## Ambiente e verificações locais
 
@@ -51,7 +51,7 @@ node proof/consumer.ts --package "$TMPDIR"/bubbacore-elvis-*.tgz
 
 ## Saídas
 
-As saídas ficam em `dist/`, que não é versionado e não recebe edição manual. Uma saída só muda pela sua fonte, conforme a [ADR 0013](https://github.com/bubbacore/dan/blob/main/docs/adr/0013-padrao-de-codigo-nas-ferramentas-e-na-ci.md): para mudar o `tokens.css`, mude o token e gere de novo.
+As saídas ficam em `dist/`, que não é versionado e não recebe edição manual. Uma saída só muda pela sua fonte, conforme a [ADR 0013](https://github.com/bubba-hq/dan/blob/main/docs/adr/0013-padrao-de-codigo-nas-ferramentas-e-na-ci.md): para mudar o `tokens.css`, mude o token e gere de novo.
 
 | Saída | Fonte | Gerada por |
 | --- | --- | --- |
@@ -83,7 +83,7 @@ As saídas ficam em `dist/`, que não é versionado e não recebe edição manua
 - **Contrato:** o `exports` do `package.json` lista as entradas públicas do pacote. Um caminho fora dele não pode ser importado, e o consumidor de prova confere essa recusa. Acrescentar uma entrada é `feat`, e remover ou renomear uma é quebra, conforme a ADR 0015.
 - **Conteúdo:** o pacote leva só o `dist/`, o `LICENSE.md`, o `README.md` e o `package.json`. Uma saída nova entra pelo `dist/` e pelo manifesto, nunca por outra pasta.
 - **Licença:** o `LICENSE.md` separa as fontes, sob a OFL 1.1, da marca, com todos os direitos reservados, e dos tokens e das diretrizes. Uma mudança nele pede a aprovação do dono.
-- **Releases:** seguem o [runbook de releases](https://github.com/bubbacore/dan/blob/main/docs/runbooks/releases.md) do Dan. O Release Please abre a release PR, e o merge dela pelo dono é a aprovação. Depois do release, o workflow `Release` gera e verifica de novo a partir da tag, publica no npm por trusted publishing, sem token guardado, anexa o tarball e o `manifest.json` ao release do GitHub e confere que o npm serve o mesmo tarball, com o mesmo SHA-512. Uma publicação parcial falha o workflow, e uma nova execução publica só o que falta.
+- **Releases:** seguem o [runbook de releases](https://github.com/bubba-hq/dan/blob/main/docs/runbooks/releases.md) do Dan. O Release Please abre a release PR, e o merge dela pelo dono é a aprovação. Depois do release, o workflow `Release` gera e verifica de novo a partir da tag, publica no npm por trusted publishing, sem token guardado, anexa o tarball e o `manifest.json` ao release do GitHub e confere que o npm serve o mesmo tarball, com o mesmo SHA-512. Uma publicação parcial falha o workflow, e uma nova execução publica só o que falta.
 - **Arquivo do publicador:** o npm aceita a publicação só do `.github/workflows/release.yml`. Não renomeie o arquivo sem trocar antes o publicador confiável no npm.
 - **Versões de teste:** o workflow `Release`, rodado à mão com um número N, publica `0.0.0-proof.N` com a dist-tag `proof`, nunca `latest`. Rode do branch que tiver a mudança de teste, sem levá-la à `main`, e marque a versão como obsoleta com `npm deprecate` depois da prova.
 - **Consumidor de prova:** o workflow `Proof consumer` instala do npm uma versão exata num projeto vazio, fora do repositório, e confere as entradas públicas, as fontes, os arquivos do manifesto e as variáveis CSS contra o `tokens.json`, com uma captura da página como artefato. Ele roda depois de cada publicação e à mão, com a opção de instalar antes outra versão para provar a atualização. Ele lê só o `proof/` e o `.nvmrc`.
@@ -91,7 +91,7 @@ As saídas ficam em `dist/`, que não é versionado e não recebe edição manua
 - **Referência visual:** a página que o consumidor de prova monta é a referência visual do Elvis:
   - ela mostra cada token semântico pelo seu `$type`, com a amostra, o valor, a descrição e a variável CSS, além dos pares de contraste, da logo com os arquivos para baixar, do `DESIGN.md` para baixar e de um exemplo de uso, tudo a partir das entradas públicas instaladas. O consumidor lê o `DESIGN.md` pela entrada pública e confere o `primary` com o `tokens.json`;
   - um token novo de um tipo conhecido aparece sem mudar a página, e a prova falha se um token ficar sem amostra ou tiver um `$type` que a página não sabe mostrar;
-  - depois da prova, o workflow `Proof consumer` publica a página no [GitHub Pages](https://bubbacore.github.io/elvis/) só quando a versão conferida é a `latest` do npm. Uma versão anterior, uma versão de teste ou uma prova com falha não mudam a página publicada, e só o job da publicação recebe as permissões do Pages;
+  - depois da prova, o workflow `Proof consumer` publica a página no [GitHub Pages](https://bubba-hq.github.io/elvis/) só quando a versão conferida é a `latest` do npm. Uma versão anterior, uma versão de teste ou uma prova com falha não mudam a página publicada, e só o job da publicação recebe as permissões do Pages;
   - para consultar a página de qualquer versão, ou de um `.tgz` antes do release, rode o consumidor de prova com `--serve`, como em `node proof/consumer.ts --package 0.3.0 --serve`. A página fica em `proof-results/site/` e num servidor local até o Ctrl+C.
 - **Consumidores:** o [`CONSUMERS.md`](CONSUMERS.md) registra quem consome o pacote e os procedimentos de adoção, atualização, depreciação e migração.
 

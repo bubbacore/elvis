@@ -5,10 +5,10 @@
   "license": "SEE LICENSE IN LICENSE.md",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/bubbacore/elvis.git"
+    "url": "git+https://github.com/bubba-hq/elvis.git"
   },
-  "homepage": "https://github.com/bubbacore/elvis#readme",
-  "bugs": "https://github.com/bubbacore/elvis/issues",
+  "homepage": "https://github.com/bubba-hq/elvis#readme",
+  "bugs": "https://github.com/bubba-hq/elvis/issues",
   "type": "module",
   "exports": {
     "./tokens.css": "./dist/tokens.css",
